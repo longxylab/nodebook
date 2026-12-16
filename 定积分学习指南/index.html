@@ -1,0 +1,2220 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="个人学习指南与知识库">
+      
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>定积分学习指南 - 学习笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="学习笔记" class="md-header__button md-logo" aria-label="学习笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            学习笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              定积分学习指南
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="学习笔记" class="md-nav__button md-logo" aria-label="学习笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    学习笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分与数学分析
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微积分与数学分析
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    定积分学习指南
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    定积分学习指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        知识框架总览
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 定义与可积性条件（理论地基）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 定义与可积性条件（理论地基）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 黎曼积分的定义：从“分割”到“极限”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 达布和与上下积分：证明可积性的工具
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 可积的充要条件与充分条件
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 可积的充要条件与充分条件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        充要条件（达布准则 / 振幅准则）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见充分条件（做题和证明高频用）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 经典反例与边界案例：看清“可积”的边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 定积分的性质（代数与不等式工具）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 定积分的性质（代数与不等式工具）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 代数与区间性质（算得通、拆得开）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 代数与区间性质（算得通、拆得开）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1linearity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）线性性（Linearity）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2additivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）上下限约定与区间可加性（Additivity）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 不等式性质（估得出、放得准）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 不等式性质（估得出、放得准）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）保号性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）单调性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （3）有界性估计（最粗糙但最快的上下界）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （4）绝对值不等式（三角不等式的积分版本）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 积分中值定理（把“平均”落到某一点）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 积分中值定理（把“平均”落到某一点）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一积分中值定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 解题与证明中的高频联动
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 微积分基本定理与计算方法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 微积分基本定理与计算方法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 积分上限函数与微积分第一基本定理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 积分上限函数与微积分第一基本定理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见复合与变限求导结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 牛顿-莱布尼茨公式（微积分第二基本定理）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 定积分的换元法与分部积分法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 定积分的换元法与分部积分法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1substitution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）换元法（Substitution）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2integration-by-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）分部积分法（Integration by Parts）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 对称性与周期性技巧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 高频易错点清单
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 几何与物理应用（微元法思想）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 几何与物理应用（微元法思想）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 微元法的操作四步
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 常见几何应用
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 常见几何应用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）平面图形的面积
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）旋转体体积与一般截面立体体积
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （3）平面曲线的弧长
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 常见物理应用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 微元法高频易错点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 近似计算与反常积分（延伸与拓展）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 近似计算与反常积分（延伸与拓展）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 定积分的近似计算（数值逼近）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-pminfty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 无穷限反常积分（区间延伸到 \(\pm\infty\)）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 无穷限反常积分（区间延伸到 \(\pm\infty\)）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见基准模型（无穷限 \(p\)-积分）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 瑕积分（被积函数存在无界点）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 瑕积分（被积函数存在无界点）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见基准模型（瑕 \(p\)-积分）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 反常积分的敛散性判别法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        知识框架总览
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 定义与可积性条件（理论地基）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 定义与可积性条件（理论地基）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 黎曼积分的定义：从“分割”到“极限”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 达布和与上下积分：证明可积性的工具
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 可积的充要条件与充分条件
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 可积的充要条件与充分条件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        充要条件（达布准则 / 振幅准则）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见充分条件（做题和证明高频用）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 经典反例与边界案例：看清“可积”的边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 定积分的性质（代数与不等式工具）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 定积分的性质（代数与不等式工具）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 代数与区间性质（算得通、拆得开）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 代数与区间性质（算得通、拆得开）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1linearity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）线性性（Linearity）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2additivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）上下限约定与区间可加性（Additivity）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 不等式性质（估得出、放得准）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 不等式性质（估得出、放得准）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）保号性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）单调性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （3）有界性估计（最粗糙但最快的上下界）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （4）绝对值不等式（三角不等式的积分版本）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 积分中值定理（把“平均”落到某一点）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 积分中值定理（把“平均”落到某一点）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一积分中值定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 解题与证明中的高频联动
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 微积分基本定理与计算方法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 微积分基本定理与计算方法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 积分上限函数与微积分第一基本定理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 积分上限函数与微积分第一基本定理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见复合与变限求导结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 牛顿-莱布尼茨公式（微积分第二基本定理）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 定积分的换元法与分部积分法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 定积分的换元法与分部积分法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1substitution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）换元法（Substitution）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2integration-by-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）分部积分法（Integration by Parts）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 对称性与周期性技巧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 高频易错点清单
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 几何与物理应用（微元法思想）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 几何与物理应用（微元法思想）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 微元法的操作四步
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 常见几何应用
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 常见几何应用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）平面图形的面积
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）旋转体体积与一般截面立体体积
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （3）平面曲线的弧长
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 常见物理应用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 微元法高频易错点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 近似计算与反常积分（延伸与拓展）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 近似计算与反常积分（延伸与拓展）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 定积分的近似计算（数值逼近）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-pminfty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 无穷限反常积分（区间延伸到 \(\pm\infty\)）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 无穷限反常积分（区间延伸到 \(\pm\infty\)）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见基准模型（无穷限 \(p\)-积分）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 瑕积分（被积函数存在无界点）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 瑕积分（被积函数存在无界点）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见基准模型（瑕 \(p\)-积分）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 反常积分的敛散性判别法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">定积分学习指南<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>定积分的核心主线可以概括为：<strong>“分割—近似—求和—取极限”</strong>，以及它如何从朴素的几何面积与物理累加，走向严格的可积性理论、计算方法与推广应用。</p>
+<blockquote>
+<p><strong>学习建议</strong>：前期别急着刷偏怪的计算技巧，先理清<strong>可积性判别</strong>与<strong>积分上限函数</strong>的逻辑链条，再通过<strong>微元法</strong>把公式和实际几何、物理量对应起来，刷题时会稳很多。</p>
+</blockquote>
+<h2 id="_2">知识框架总览<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心内容</th>
+<th>关键抓手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 定义与可积性条件</td>
+<td>黎曼积分、达布和、可积充要/充分条件</td>
+<td>有界是前提；<span class="arithmatex">\(U - L \to 0\)</span> 是核心判别</td>
+</tr>
+<tr>
+<td>2. 定积分的性质</td>
+<td>线性性、区间可加性、不等式、积分中值定理</td>
+<td>区间放缩、求极限、不等式证明</td>
+</tr>
+<tr>
+<td>3. 微积分基本定理与计算</td>
+<td>积分上限函数、牛顿-莱布尼茨公式、换元与分部</td>
+<td>变限求导链式法则、换元同步换限</td>
+</tr>
+<tr>
+<td>4. 几何与物理应用</td>
+<td>微元法思想、面积/体积/弧长、做功/静压力/质心</td>
+<td>先画图再列式、找准微元 <span class="arithmatex">\(dQ = g(x)\,dx\)</span></td>
+</tr>
+<tr>
+<td>5. 近似计算与反常积分</td>
+<td>矩形/梯形/辛普森公式、无穷限积分、瑕积分</td>
+<td><span class="arithmatex">\(p\)</span>-积分基准模型、比较与绝对收敛判别</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. 定义与可积性条件（理论地基）<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>定积分的理论地基核心回答两个问题：<strong>定积分究竟是什么（存在性与极限定义）</strong>，以及<strong>什么样的函数才算“积得出来”（可积性充要条件与常见判定）</strong>。在数学分析体系中，这一块通常通过<strong>黎曼和</strong>与<strong>达布和</strong>两条线协同建立。</p>
+<h3 id="11">1.1 黎曼积分的定义：从“分割”到“极限”<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>设函数 <span class="arithmatex">\(f\)</span> 定义在闭区间 <span class="arithmatex">\([a, b]\)</span> 上。</p>
+<ul>
+<li>
+<p><strong>分割（Partition）</strong><span class="arithmatex">\(T\)</span>：在 <span class="arithmatex">\([a, b]\)</span> 中插入有限个分点</p>
+<div class="arithmatex">\[
+a = x_0 &lt; x_1 &lt; x_2 &lt; \cdots &lt; x_n = b
+\]</div>
+<p>得到 <span class="arithmatex">\(n\)</span> 个子区间 <span class="arithmatex">\([x_{i-1}, x_i]\)</span>，记其长度为 <span class="arithmatex">\(\Delta x_i = x_i - x_{i-1}\)</span>，分割的细度（模/范数）为 <span class="arithmatex">\(\Vert{}T\Vert{} = \max_{1 \le i \le n} \Delta x_i\)</span>。</p>
+</li>
+<li>
+<p><strong>黎曼和（Riemann Sum）</strong>：在每个子区间 <span class="arithmatex">\([x_{i-1}, x_i]\)</span> 中任取一点 <span class="arithmatex">\(\xi_i\)</span>，作和式</p>
+<div class="arithmatex">\[
+S(f, T, \{\xi_i\}) = \sum_{i=1}^{n} f(\xi_i)\Delta x_i
+\]</div>
+</li>
+<li>
+<p><strong>黎曼可积的定义</strong>：若存在常数 <span class="arithmatex">\(I\)</span>，使得对任意 <span class="arithmatex">\(\varepsilon &gt; 0\)</span>，总存在 <span class="arithmatex">\(\delta &gt; 0\)</span>，只要分割细度 <span class="arithmatex">\(\Vert{}T\Vert{} &lt; \delta\)</span>，<strong>无论如何选取</strong>分点和取样点 <span class="arithmatex">\(\xi_i\)</span>，都有</p>
+<div class="arithmatex">\[
+\left\vert{}S(f, T, \{\xi_i\}) - I\right\vert{} &lt; \varepsilon
+\]</div>
+<p>则称 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上黎曼可积，记作 <span class="arithmatex">\(\int_a^b f(x)\,dx = I\)</span>。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>关键细节</strong>：定义要求<strong>对任意取样点</strong> <span class="arithmatex">\(\xi_i\)</span> <strong>和任意细度足够小的分割</strong>都趋近同一个常数 <span class="arithmatex">\(I\)</span>。只要换一种取样方式极限就变了（或不存在），就说明它不是黎曼积分意义下的可积。</p>
+</blockquote>
+<h3 id="12">1.2 达布和与上下积分：证明可积性的工具<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<p>直接用任意取点 <span class="arithmatex">\(\xi_i\)</span> 证可积往往很麻烦，达布（Darboux）引入了极端取法来卡上下界。</p>
+<p>设 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上<strong>有界</strong>。对分割 <span class="arithmatex">\(T\)</span> 的每个子区间 <span class="arithmatex">\(I_i = [x_{i-1}, x_i]\)</span>，令：</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(M_i = \sup_{x \in I_i} f(x)\)</span>，<span class="arithmatex">\(m_i = \inf_{x \in I_i} f(x)\)</span></p>
+</li>
+<li>
+<p><strong>达布上和</strong>：<span class="arithmatex">\(U(f, T) = \sum_{i=1}^{n} M_i \Delta x_i\)</span></p>
+</li>
+<li>
+<p><strong>达布下和</strong>：<span class="arithmatex">\(L(f, T) = \sum_{i=1}^{n} m_i \Delta x_i\)</span></p>
+</li>
+<li>
+<p><strong>振幅差</strong>：<span class="arithmatex">\(U(f, T) - L(f, T) = \sum_{i=1}^{n} (M_i - m_i)\Delta x_i\)</span>，其中 <span class="arithmatex">\(\omega_i = M_i - m_i\)</span> 是 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\(I_i\)</span> 上的<strong>振幅</strong>。</p>
+</li>
+</ul>
+<p>由此得到<strong>达布上下积分</strong>：</p>
+<ul>
+<li>
+<p><strong>达布下积分</strong>：<span class="arithmatex">\(\underline{I} = \sup_{T} L(f, T)\)</span>（所有分割下和的上确界）</p>
+</li>
+<li>
+<p><strong>达布上积分</strong>：<span class="arithmatex">\(\overline{I} = \inf_{T} U(f, T)\)</span>（所有分割上和的下确界）</p>
+</li>
+</ul>
+<p>核心性质包括：</p>
+<ol>
+<li>
+<p><strong>加细单调性</strong>：若分割 <span class="arithmatex">\(T'\)</span> 比 <span class="arithmatex">\(T\)</span> 更细（只增加分点不减少），则 <span class="arithmatex">\(L(f, T) \le L(f, T')\)</span> 且 <span class="arithmatex">\(U(f, T') \le U(f, T)\)</span>，同时振幅和 <span class="arithmatex">\(U - L\)</span> 单调不增。</p>
+</li>
+<li>
+<p><strong>上下积分大小关系</strong>：对任意有界函数，恒有 <span class="arithmatex">\(\underline{I} \le \overline{I}\)</span>。</p>
+</li>
+</ol>
+<h3 id="13">1.3 可积的充要条件与充分条件<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<h4 id="_3">充要条件（达布准则 / 振幅准则）<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<p>有界函数 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上可积的充要条件是以下任一条成立：</p>
+<ol>
+<li>
+<p><span class="arithmatex">\(\overline{I} = \underline{I}\)</span>（上下积分相等，且该共同值即为定积分）。</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\lim_{\Vert{}T\Vert{} \to 0} \left[U(f, T) - L(f, T)\right] = 0\)</span>。</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\varepsilon\)</span><strong>-振幅判别法</strong>：对任意 <span class="arithmatex">\(\varepsilon &gt; 0\)</span>，存在分割 <span class="arithmatex">\(T\)</span>，使得</p>
+<div class="arithmatex">\[
+\sum_{i=1}^{n} \omega_i \Delta x_i &lt; \varepsilon
+\]</div>
+</li>
+</ol>
+<h4 id="_4">常见充分条件（做题和证明高频用）<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><strong>连续必可积</strong>：<span class="arithmatex">\(f \in C([a, b]) \implies f\)</span> 可积。利用闭区间上<strong>一致连续性</strong>，可以把所有子区间的振幅 <span class="arithmatex">\(\omega_i\)</span> 统一压到很小。</p>
+</li>
+<li>
+<p><strong>单调有界必可积</strong>：若 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上单调且有界，则可积。裂项（telescoping）性质使得 <span class="arithmatex">\(\sum \omega_i \Delta x_i \le \Vert{}T\Vert{} \cdot \vert{}f(b) - f(a)\vert{} \to 0\)</span>。</p>
+</li>
+<li>
+<p><strong>有界且只有有限个间断点必可积</strong>：把区间拆成包含间断点的极小区间（总长度可任意小，振幅有界）和其余闭区间（函数连续，振幅可任意小）。</p>
+</li>
+</ul>
+<h3 id="14">1.4 经典反例与边界案例：看清“可积”的边界<a class="headerlink" href="#14" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>无界函数未必可积（必要条件：可积必有界）</strong>：若 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上无界，则至少存在一个子区间 <span class="arithmatex">\(I_k\)</span> 上 <span class="arithmatex">\(M_k - m_k = +\infty\)</span>，黎曼和可以随取样点任意变大，因此<strong>黎曼可积函数必然有界</strong>。</p>
+</li>
+<li>
+<p><strong>狄利克雷函数</strong> <span class="arithmatex">\(D(x)\)</span><strong>（处处不连续</strong> <span class="arithmatex">\(\implies\)</span> <strong>不可积）</strong>：有理点取 <span class="arithmatex">\(1\)</span>，无理点取 <span class="arithmatex">\(0\)</span>。任意子区间内既有有理数又有无理数，因此恒有 <span class="arithmatex">\(M_i = 1, m_i = 0\)</span>。对任何分割 <span class="arithmatex">\(T\)</span>，<span class="arithmatex">\(U - L = b - a &gt; 0\)</span> 不趋于 <span class="arithmatex">\(0\)</span>，故不可积。</p>
+</li>
+<li>
+<p><strong>黎曼函数</strong> <span class="arithmatex">\(R(x)\)</span><strong>（间断点稠密但仍可积）</strong>：<span class="arithmatex">\(x = p/q\)</span>（既约分数，<span class="arithmatex">\(p \in \mathbb{Z}, q \in \mathbb{N}_+\)</span>）时 <span class="arithmatex">\(R(x) = 1/q\)</span>，其余无理点取 <span class="arithmatex">\(0\)</span>。它在无理点处连续、有理点处间断，虽然间断点在 <span class="arithmatex">\([0, 1]\)</span> 上<strong>稠密</strong>，但满足 <span class="arithmatex">\(R(x) &gt; \varepsilon\)</span> 的点只有<strong>有限个</strong>，因此仍满足振幅准则，<strong>在</strong> <span class="arithmatex">\([0, 1]\)</span> <strong>上可积</strong>（积分值为 <span class="arithmatex">\(0\)</span>）。</p>
+</li>
+</ol>
+<h2 id="2">2. 定积分的性质（代数与不等式工具）<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<p>定积分的性质建立在“<strong>线性代数运算</strong>”、“<strong>区间拆分</strong>”与“<strong>不等式估计</strong>”三大支柱之上。假定下文讨论的函数 <span class="arithmatex">\(f, g\)</span> 在所涉及的区间上均<strong>黎曼可积</strong>。</p>
+<h3 id="21">2.1 代数与区间性质（算得通、拆得开）<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<h4 id="1linearity">（1）线性性（Linearity）<a class="headerlink" href="#1linearity" title="Permanent link">&para;</a></h4>
+<p>对任意常数 <span class="arithmatex">\(\alpha, \beta \in \mathbb{R}\)</span>：</p>
+<div class="arithmatex">\[
+\int_a^b \left[\alpha f(x) + \beta g(x)\right]\,dx = \alpha \int_a^b f(x)\,dx + \beta \int_a^b g(x)\,dx
+\]</div>
+<ul>
+<li><strong>作用</strong>：把复杂被积函数拆成简单项分别积分，或把常数因子提到积分号外。</li>
+</ul>
+<h4 id="2additivity">（2）上下限约定与区间可加性（Additivity）<a class="headerlink" href="#2additivity" title="Permanent link">&para;</a></h4>
+<p>黎曼积分最初定义在 <span class="arithmatex">\(a &lt; b\)</span> 的闭区间 <span class="arithmatex">\([a, b]\)</span> 上，为方便运算补充规定：</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(\int_a^a f(x)\,dx = 0\)</span></p>
+</li>
+<li>
+<p><span class="arithmatex">\(\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx\)</span></p>
+</li>
+</ul>
+<p>在此约定下，对<strong>任意三个实数</strong> <span class="arithmatex">\(a, b, c\)</span>（无论大小顺序如何，只要 <span class="arithmatex">\(f\)</span> 在包含它们的闭区间上可积），都恒有：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx
+\]</div>
+<ul>
+<li><strong>常见误区</strong>：很多人习惯先画数轴再分 <span class="arithmatex">\(a &lt; c &lt; b\)</span>、<span class="arithmatex">\(c &lt; a &lt; b\)</span> 等情况讨论；其实只要区间可加性在定义域内成立，代数等式本身对 <span class="arithmatex">\(a, b, c\)</span> 的相对位置是自动兼容的，关键是检查函数在各段上的可积性。</li>
+</ul>
+<h3 id="22">2.2 不等式性质（估得出、放得准）<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<p>在求极限、证明不等式或估计误差时，不等式性质比精确算值更常用。设 <span class="arithmatex">\(a &lt; b\)</span>：</p>
+<h4 id="1_1">（1）保号性<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h4>
+<p>若在 <span class="arithmatex">\([a, b]\)</span> 上 <span class="arithmatex">\(f(x) \ge 0\)</span>，则：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx \ge 0
+\]</div>
+<ul>
+<li><strong>推论（严格保号性）</strong>：若 <span class="arithmatex">\(f(x) \ge 0\)</span> 且<strong>连续</strong>，则 <span class="arithmatex">\(\int_a^b f(x)\,dx = 0 \iff f(x) \equiv 0 \text{ on } [a, b]\)</span>。注意<strong>连续性不可少</strong>：若只假设非负可积，即使在个别点或有理点上取正值，积分也可能为 <span class="arithmatex">\(0\)</span>。</li>
+</ul>
+<h4 id="2_1">（2）单调性<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h4>
+<p>若在 <span class="arithmatex">\([a, b]\)</span> 上 <span class="arithmatex">\(f(x) \le g(x)\)</span>，则：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx
+\]</div>
+<ul>
+<li><strong>作用</strong>：做<strong>放缩</strong>（把难积的 <span class="arithmatex">\(f\)</span> 放缩成易积的 <span class="arithmatex">\(g\)</span> 或常函数），常用于夹逼准则求数列/积分极限。</li>
+</ul>
+<h4 id="3">（3）有界性估计（最粗糙但最快的上下界）<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<p>设在 <span class="arithmatex">\([a, b]\)</span> 上 <span class="arithmatex">\(m \le f(x) \le M\)</span>，则：</p>
+<div class="arithmatex">\[
+m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)
+\]</div>
+<h4 id="4">（4）绝对值不等式（三角不等式的积分版本）<a class="headerlink" href="#4" title="Permanent link">&para;</a></h4>
+<p>若 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上可积，则 <span class="arithmatex">\(\vert{}f\vert{}\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上也可积，且：</p>
+<div class="arithmatex">\[
+\left\vert{}\int_a^b f(x)\,dx\right\vert{} \le \int_a^b \vert{}f(x)\vert{}\,dx
+\]</div>
+<ul>
+<li><strong>作用</strong>：先取绝对值再积分，消去正负号抵消效应，常用于证明 <span class="arithmatex">\(\lim_{n \to \infty} \int_a^b f_n(x)\,dx = 0\)</span>。</li>
+</ul>
+<h3 id="23">2.3 积分中值定理（把“平均”落到某一点）<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
+<h4 id="_5">第一积分中值定理<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<p>若 <span class="arithmatex">\(f\)</span> 在闭区间 <span class="arithmatex">\([a, b]\)</span> 上<strong>连续</strong>，则至少存在一点 <span class="arithmatex">\(\xi \in [a, b]\)</span>，使得：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx = f(\xi)(b - a)
+\]</div>
+<ul>
+<li>
+<p><strong>几何意义</strong>：设 <span class="arithmatex">\(a &lt; b\)</span> 且 <span class="arithmatex">\(f \ge 0\)</span>，曲边梯形的面积等于某个以 <span class="arithmatex">\([a, b]\)</span> 为底、以某一点函数值 <span class="arithmatex">\(f(\xi)\)</span> 为高的矩形面积。</p>
+</li>
+<li>
+<p><strong>核心价值</strong>：<span class="arithmatex">\(\frac{1}{b - a}\int_a^b f(x)\,dx\)</span> 是 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上的<strong>平均值</strong>，中值定理保证了连续函数必在某处取到这个平均值。</p>
+</li>
+<li>
+<p><strong>常用推论（带权形式）</strong>：若 <span class="arithmatex">\(f \in C([a, b])\)</span>，且 <span class="arithmatex">\(g\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上可积并<strong>不变号</strong>（如恒 <span class="arithmatex">\(\ge 0\)</span> 或恒 <span class="arithmatex">\(\le 0\)</span>），则存在 <span class="arithmatex">\(\xi \in [a, b]\)</span> 使：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)g(x)\,dx = f(\xi)\int_a^b g(x)\,dx
+\]</div>
+</li>
+</ul>
+<h3 id="24">2.4 解题与证明中的高频联动<a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>定积分求极限</strong>：遇到 <span class="arithmatex">\(\lim_{n \to \infty} \sum_{i=1}^{n} \dots\)</span>，优先看是否能改写为黎曼和；遇到带积分号的极限，常结合<strong>积分中值定理</strong>或<strong>单调性放缩</strong>。</p>
+</li>
+<li>
+<p><strong>证明不等式</strong>：构造辅助函数或直接对两边积分，注意检查积分区间方向与函数符号。</p>
+</li>
+</ul>
+<h2 id="3_1">3. 微积分基本定理与计算方法<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h2>
+<p>微积分基本定理（Fundamental Theorem of Calculus, FTC）把定积分的“极限定义”与“原函数”连成一条主线：<strong>先用积分上限函数定义出一个导数等于被积函数的新函数，再用原函数把定积分算出来</strong>。</p>
+<h3 id="31">3.1 积分上限函数与微积分第一基本定理<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<p>设 <span class="arithmatex">\(f\)</span> 在闭区间 <span class="arithmatex">\([a, b]\)</span> 上<strong>可积</strong>，定义<strong>积分上限函数</strong>（变上限积分）：</p>
+<div class="arithmatex">\[
+\Phi(x) = \int_a^x f(t)\,dt, \quad x \in [a, b]
+\]</div>
+<ul>
+<li>
+<p><strong>连续性</strong>：即使 <span class="arithmatex">\(f\)</span> 只是可积（允许有有限个间断点），<span class="arithmatex">\(\Phi(x)\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上也一定<strong>连续</strong>。</p>
+</li>
+<li>
+<p><strong>可导性（微积分第一基本定理）</strong>：若 <span class="arithmatex">\(f\)</span> 在点 <span class="arithmatex">\(x_0 \in [a, b]\)</span> 处<strong>连续</strong>，则 <span class="arithmatex">\(\Phi(x)\)</span> 在 <span class="arithmatex">\(x_0\)</span> 处可导，且：</p>
+<div class="arithmatex">\[
+\Phi'(x_0) = f(x_0)
+\]</div>
+<p>即在 <span class="arithmatex">\(f\)</span> 的连续区间上，<span class="arithmatex">\(\left(\int_a^x f(t)\,dt\right)' = f(x)\)</span>。</p>
+</li>
+</ul>
+<h4 id="_6">常见复合与变限求导结构<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<p>实际做题常遇到上限/下限是函数或被积函数里含 <span class="arithmatex">\(x\)</span> 的情况：</p>
+<ol>
+<li>
+<p><strong>变上下限</strong>：</p>
+<div class="arithmatex">\[
+\frac{d}{dx}\int_{\alpha(x)}^{\beta(x)} f(t)\,dt = f(\beta(x))\beta'(x) - f(\alpha(x))\alpha'(x)
+\]</div>
+<p>（前提是 <span class="arithmatex">\(f\)</span> 连续，<span class="arithmatex">\(\alpha(x), \beta(x)\)</span> 可导且值落在积分区间内。）</p>
+</li>
+<li>
+<p><strong>被积函数含</strong> <span class="arithmatex">\(x\)</span>（常先将与 <span class="arithmatex">\(t\)</span> 无关的 <span class="arithmatex">\(x\)</span> 因子提到积分号外）：</p>
+<div class="arithmatex">\[
+\frac{d}{dx}\left[g(x)\int_a^x f(t)\,dt\right] = g'(x)\int_a^x f(t)\,dt + g(x)f(x)
+\]</div>
+</li>
+</ol>
+<h3 id="32-">3.2 牛顿-莱布尼茨公式（微积分第二基本定理）<a class="headerlink" href="#32-" title="Permanent link">&para;</a></h3>
+<p>若 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上<strong>连续</strong>，且 <span class="arithmatex">\(F(x)\)</span> 是 <span class="arithmatex">\(f(x)\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上的任意一个<strong>原函数</strong>（即 <span class="arithmatex">\(F'(x) = f(x)\)</span>），则：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx = F(b) - F(a)
+\]</div>
+<p>常记作 <span class="arithmatex">\(\Big[F(x)\Big]_a^b\)</span> 或 <span class="arithmatex">\(F(x)\Big\vert{}_a^b\)</span>。</p>
+<ul>
+<li>
+<p><strong>核心意义</strong>：把原本需要求黎曼和极限的定积分，转化为求一个原函数 <span class="arithmatex">\(F\)</span> 再作端点差。</p>
+</li>
+<li>
+<p><strong>前提条件检查</strong>：</p>
+<ol>
+<li>
+<p><span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上连续（若存在无界点/瑕点，不能直接套用普通定积分的牛-莱公式，需按反常积分处理）。</p>
+</li>
+<li>
+<p><span class="arithmatex">\(F\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上可导且 <span class="arithmatex">\(F' = f\)</span>。若 <span class="arithmatex">\(f\)</span> 是分段函数，原函数 <span class="arithmatex">\(F\)</span> 在分段点处也必须保持<strong>连续</strong>，才能直接代入端点差。</p>
+</li>
+</ol>
+</li>
+</ul>
+<h3 id="33">3.3 定积分的换元法与分部积分法<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<p>定积分的计算方法与不定积分同源，但<strong>多了一层“区间与上下限”的绑定关系</strong>。</p>
+<h4 id="1substitution">（1）换元法（Substitution）<a class="headerlink" href="#1substitution" title="Permanent link">&para;</a></h4>
+<p>设 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上连续：</p>
+<ul>
+<li>
+<p><strong>第一类换元（凑微分）</strong>：若 <span class="arithmatex">\(u = \varphi(x)\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上具有连续导数，且 <span class="arithmatex">\(g\)</span> 在 <span class="arithmatex">\(\varphi([a, b])\)</span> 上连续，则：</p>
+<div class="arithmatex">\[
+\int_a^b g(\varphi(x))\varphi'(x)\,dx = \int_{\varphi(a)}^{\varphi(b)} g(u)\,du
+\]</div>
+</li>
+<li>
+<p><strong>第二类换元（回代/变量替换）</strong>：设 <span class="arithmatex">\(x = \varphi(t)\)</span> 在 <span class="arithmatex">\([\alpha, \beta]\)</span> 上单调且具有连续导数，满足 <span class="arithmatex">\(\varphi(\alpha) = a\)</span>，<span class="arithmatex">\(\varphi(\beta) = b\)</span>，且 <span class="arithmatex">\(f(\varphi(t))\varphi'(t)\)</span> 在 <span class="arithmatex">\([\alpha, \beta]\)</span> 上可积，则：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx = \int_{\alpha}^{\beta} f(\varphi(t))\varphi'(t)\,dt
+\]</div>
+</li>
+</ul>
+<blockquote>
+<p><strong>关键细节</strong>：换元后<strong>上下限必须同步替换</strong>为新变量对应的端点；若最后已经把积分算成具体数值，<strong>不必再把新变量回代成原变量</strong>。使用第二类换元时，常需注意 <span class="arithmatex">\(\varphi(t)\)</span> 的单调性或对应区间上的取值范围（如三角代换、根式代换时开方去绝对值）。</p>
+</blockquote>
+<h4 id="2integration-by-parts">（2）分部积分法（Integration by Parts）<a class="headerlink" href="#2integration-by-parts" title="Permanent link">&para;</a></h4>
+<p>设 <span class="arithmatex">\(u(x), v(x)\)</span> 在 <span class="arithmatex">\([a, b]\)</span> 上具有连续导数，则：</p>
+<div class="arithmatex">\[
+\int_a^b u(x)v'(x)\,dx = \Big[u(x)v(x)\Big]_a^b - \int_a^b u'(x)v(x)\,dx
+\]</div>
+<ul>
+<li><strong>使用要点</strong>：<span class="arithmatex">\(\Big[u(x)v(x)\Big]_a^b\)</span> 也要代入上下限求差，别漏掉边界项；遇到含 <span class="arithmatex">\(n\)</span> 的递推积分（如 <span class="arithmatex">\(\sin^n x\)</span>、<span class="arithmatex">\(\ln^n x\)</span>，以及 Wallis 公式），常通过分部积分建立递推关系。</li>
+</ul>
+<h3 id="34">3.4 对称性与周期性技巧<a class="headerlink" href="#34" title="Permanent link">&para;</a></h3>
+<p>当积分区间具有对称性或被积函数具有周期性时，结合换元法可以大幅简化计算：</p>
+<ol>
+<li>
+<p><strong>对称区间</strong> <span class="arithmatex">\([-a, a]\)</span><strong>（设</strong> <span class="arithmatex">\(f\)</span> <strong>连续）</strong>：</p>
+<ul>
+<li>
+<p>若 <span class="arithmatex">\(f\)</span> 为<strong>偶函数</strong>（<span class="arithmatex">\(f(-x) = f(x)\)</span>）：</p>
+<div class="arithmatex">\[
+\int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx
+\]</div>
+</li>
+<li>
+<p>若 <span class="arithmatex">\(f\)</span> 为<strong>奇函数</strong>（<span class="arithmatex">\(f(-x) = -f(x)\)</span>）：</p>
+<div class="arithmatex">\[
+\int_{-a}^{a} f(x)\,dx = 0
+\]</div>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>区间变换恒等式</strong>（令 <span class="arithmatex">\(t = a + b - x\)</span>）：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx
+\]</div>
+<p>特别地，在 <span class="arithmatex">\([0, a]\)</span> 上有 <span class="arithmatex">\(\int_0^a f(x)\,dx = \int_0^a f(a - x)\,dx\)</span>，常用于消去分母或合并三角函数项。</p>
+</li>
+<li>
+<p><strong>周期函数</strong>：若 <span class="arithmatex">\(f\)</span> 以 <span class="arithmatex">\(T\)</span> 为周期且可积，则对任意 <span class="arithmatex">\(a \in \mathbb{R}\)</span>：</p>
+<div class="arithmatex">\[
+\int_a^{a+T} f(x)\,dx = \int_0^T f(x)\,dx
+\]</div>
+</li>
+</ol>
+<h3 id="35">3.5 高频易错点清单<a class="headerlink" href="#35" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>变限积分求导漏乘导数</strong>：比如 <span class="arithmatex">\(\frac{d}{dx}\int_0^{x^2} e^{-t^2}\,dt = e^{-x^4} \cdot 2x\)</span>，不能直接写成 <span class="arithmatex">\(e^{-x^4}\)</span>。</p>
+</li>
+<li>
+<p><strong>换元后忘记改上下限</strong>，或者改了上下限却没有按新上下限顺序计算（导致符号反了）。</p>
+</li>
+<li>
+<p><strong>忽略分段点或不可导/间断点</strong>：如被积函数含 <span class="arithmatex">\(\vert{}x - c\vert{}\)</span>、<span class="arithmatex">\(\max/\min\)</span> 或在某点无定义时，先拆区间再计算，避免直接套用单一原函数。</p>
+</li>
+<li>
+<p><strong>“奇偶性”乱用前提</strong>：必须先确认<strong>积分区间关于原点对称</strong>，且被积函数在对称区间上可积。</p>
+</li>
+</ul>
+<h2 id="4_1">4. 几何与物理应用（微元法思想）<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h2>
+<p><strong>微元法</strong>（又称元素法）是把定积分“分割—近似—求和—取极限”四步浓缩为“<strong>在局部找代表、写近似微元、直接定积分</strong>”的解题方法。它的核心前提是：所求总量 <span class="arithmatex">\(Q\)</span> 对积分区间 <span class="arithmatex">\([a, b]\)</span> 具有可加性，且在任一小区间 <span class="arithmatex">\([x, x + dx]\)</span> 上的增量 <span class="arithmatex">\(\Delta Q\)</span> 能写成 <span class="arithmatex">\(g(x)\,dx + o(dx)\)</span> 的形式，从而把<strong>微元</strong>记作 <span class="arithmatex">\(dQ = g(x)\,dx\)</span>，再算 <span class="arithmatex">\(Q = \int_a^b g(x)\,dx\)</span>。</p>
+<h3 id="41">4.1 微元法的操作四步<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>选主变量与区间</strong>：确定哪个量（如 <span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span> 或极角 <span class="arithmatex">\(\theta\)</span>）作为积分变量，并写出它的变化区间 <span class="arithmatex">\([a, b]\)</span>。</p>
+</li>
+<li>
+<p><strong>取微元</strong>：在 <span class="arithmatex">\([a, b]\)</span> 内任取一个小区间 <span class="arithmatex">\([x, x + dx]\)</span>（或 <span class="arithmatex">\([x, x + \Delta x]\)</span>），把它看作“极小片段”。</p>
+</li>
+<li>
+<p><strong>写近似表达式</strong> <span class="arithmatex">\(dQ\)</span>：用“常值/直线/柱体/匀变”等简单模型局部近似该片段上的量，写出主部 <span class="arithmatex">\(dQ = g(x)\,dx\)</span>（忽略高阶无穷小）。</p>
+</li>
+<li>
+<p><strong>积分累加</strong>：在区间 <span class="arithmatex">\([a, b]\)</span> 上作定积分 <span class="arithmatex">\(Q = \int_a^b g(x)\,dx\)</span>。</p>
+</li>
+</ol>
+<h3 id="42">4.2 常见几何应用<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
+<h4 id="1_2">（1）平面图形的面积<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><strong>直角坐标（</strong><span class="arithmatex">\(x\)</span> <strong>型区域）</strong>：若 <span class="arithmatex">\(a \le x \le b\)</span> 上 <span class="arithmatex">\(y_{\text{上}}(x) \ge y_{\text{下}}(x)\)</span>，窄条面积微元为：</p>
+<div class="arithmatex">\[
+dA = \left[y_{\text{上}}(x) - y_{\text{下}}(x)\right]\,dx \implies A = \int_a^b \left[y_{\text{上}}(x) - y_{\text{下}}(x)\right]\,dx
+\]</div>
+<p>若左右边界更清晰，可改以 <span class="arithmatex">\(y\)</span> 为积分变量，写成 <span class="arithmatex">\(\int_c^d \left[x_{\text{右}}(y) - x_{\text{左}}(y)\right]\,dy\)</span>。</p>
+</li>
+<li>
+<p><strong>极坐标扇形微元</strong>：曲线 <span class="arithmatex">\(r = r(\theta)\)</span> 在 <span class="arithmatex">\([\alpha, \beta]\)</span> 上，微元近似为圆心角 <span class="arithmatex">\(d\theta\)</span>、半径 <span class="arithmatex">\(r(\theta)\)</span> 的小扇形：</p>
+<div class="arithmatex">\[
+dA = \frac{1}{2}r^2(\theta)\,d\theta \implies A = \frac{1}{2}\int_{\alpha}^{\beta} r^2(\theta)\,d\theta
+\]</div>
+</li>
+</ul>
+<h4 id="2_2">（2）旋转体体积与一般截面立体体积<a class="headerlink" href="#2_2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><strong>平行截面已知的立体</strong>：若垂直于 <span class="arithmatex">\(x\)</span> 轴的截面面积为 <span class="arithmatex">\(A(x)\)</span>，薄片体积微元为 <span class="arithmatex">\(dV = A(x)\,dx\)</span>，则 <span class="arithmatex">\(V = \int_a^b A(x)\,dx\)</span>。</p>
+</li>
+<li>
+<p><strong>圆盘法 / 圆环法（旋转轴与积分轴垂直）</strong>：如 <span class="arithmatex">\(y = f(x) \ge 0\)</span> 绕 <span class="arithmatex">\(x\)</span> 轴旋转，截面是圆，半径为 <span class="arithmatex">\(f(x)\)</span>，面积 <span class="arithmatex">\(\pi f^2(x)\)</span>，故 <span class="arithmatex">\(V = \pi \int_a^b f^2(x)\,dx\)</span>。若在 <span class="arithmatex">\(y_1(x) \ge y_2(x) \ge 0\)</span> 之间绕 <span class="arithmatex">\(x\)</span> 轴旋转，则用外圆减内圆：</p>
+<div class="arithmatex">\[
+V = \pi \int_a^b \left[y_1^2(x) - y_2^2(x)\right]\,dx
+\]</div>
+</li>
+<li>
+<p><strong>柱壳法（Shell Method，旋转轴与积分轴平行）</strong>：比如曲线绕 <span class="arithmatex">\(y\)</span> 轴旋转却更方便用 <span class="arithmatex">\(x\)</span> 做积分变量时，把 <span class="arithmatex">\([x, x + dx]\)</span> 对应的薄层展开成底面周长 <span class="arithmatex">\(2\pi x\)</span>、高 <span class="arithmatex">\(y = f(x)\)</span>、厚 <span class="arithmatex">\(dx\)</span> 的薄壁圆柱壳，体积微元为 <span class="arithmatex">\(dV = 2\pi x f(x)\,dx\)</span>。</p>
+</li>
+</ul>
+<h4 id="3_2">（3）平面曲线的弧长<a class="headerlink" href="#3_2" title="Permanent link">&para;</a></h4>
+<p>光滑曲线在 <span class="arithmatex">\([x, x + dx]\)</span> 上用弦长/切线段近似，弧长微元为：</p>
+<div class="arithmatex">\[
+ds = \sqrt{1 + \left(y'(x)\right)^2}\,dx \implies s = \int_a^b \sqrt{1 + \left(y'(x)\right)^2}\,dx
+\]</div>
+<p>若曲线由参数方程 <span class="arithmatex">\(x = x(t), y = y(t)\)</span>（<span class="arithmatex">\(t \in [\alpha, \beta]\)</span>）给出，则：</p>
+<div class="arithmatex">\[
+ds = \sqrt{\left(x'(t)\right)^2 + \left(y'(t)\right)^2}\,dt
+\]</div>
+<h3 id="43">4.3 常见物理应用<a class="headerlink" href="#43" title="Permanent link">&para;</a></h3>
+<p>物理里的“总量 = 密度 / 力 / 压强 × 空间或时间尺度”天然契合微元法：</p>
+<ul>
+<li>
+<p><strong>变力沿直线做功</strong>：若力 <span class="arithmatex">\(F(x)\)</span> 随位置 <span class="arithmatex">\(x\)</span> 变化，在 <span class="arithmatex">\([x, x + dx]\)</span> 上近似视为常力 <span class="arithmatex">\(F(x)\)</span>，位移微元为 <span class="arithmatex">\(dx\)</span>，则：</p>
+<div class="arithmatex">\[
+dW = F(x)\,dx \implies W = \int_a^b F(x)\,dx
+\]</div>
+<p>典型场景包括弹簧拉伸（胡克定律 <span class="arithmatex">\(F(x) = kx\)</span>）、抽水/提升重物（把液体或绳索分层，计算每一层克服重力移动的距离与重量）。</p>
+</li>
+<li>
+<p><strong>液体静压力</strong>：在深度 <span class="arithmatex">\(h\)</span> 处，液体压强为 <span class="arithmatex">\(p(h) = \rho g h\)</span>（设 <span class="arithmatex">\(\rho, g\)</span> 为常数）。若挡板或侧壁在深度区间 <span class="arithmatex">\([h_1, h_2]\)</span> 上取窄条，宽度为 <span class="arithmatex">\(l(h)\)</span>，窄条面积 <span class="arithmatex">\(dA = l(h)\,dh\)</span>，则压力微元为：</p>
+<div class="arithmatex">\[
+dF = p(h)\,dA = \rho g h l(h)\,dh \implies F = \int_{h_1}^{h_2} \rho g h l(h)\,dh
+\]</div>
+</li>
+<li>
+<p><strong>质量与质心（一维细杆）</strong>：线密度为 <span class="arithmatex">\(\rho(x)\)</span> 的细杆在 <span class="arithmatex">\([a, b]\)</span> 上，质量微元 <span class="arithmatex">\(dm = \rho(x)\,dx\)</span>，总质量 <span class="arithmatex">\(M = \int_a^b \rho(x)\,dx\)</span>，质心横坐标为：</p>
+<div class="arithmatex">\[
+\bar{x} = \frac{\int_a^b x\rho(x)\,dx}{\int_a^b \rho(x)\,dx}
+\]</div>
+</li>
+</ul>
+<h3 id="44">4.4 微元法高频易错点<a class="headerlink" href="#44" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>“先画图再列式”不能省</strong>：上下限、上下/内外边界和深度 <span class="arithmatex">\(h\)</span> 与坐标 <span class="arithmatex">\(y\)</span> 的换算关系，靠盲背公式极易写反。</p>
+</li>
+<li>
+<p><strong>深度</strong> <span class="arithmatex">\(h\)</span> <strong>与坐标</strong> <span class="arithmatex">\(y\)</span> <strong>混淆</strong>：坐标轴向上为正时，深度往往是 <span class="arithmatex">\(y_{\text{液面}} - y\)</span>，直接把 <span class="arithmatex">\(y\)</span> 当作 <span class="arithmatex">\(h\)</span> 会算错压力。</p>
+</li>
+<li>
+<p><strong>旋转轴看错</strong>：绕 <span class="arithmatex">\(x\)</span> 轴还是绕 <span class="arithmatex">\(y\)</span> 轴或平行直线旋转，决定了半径表达式和积分变量的选择。</p>
+</li>
+</ul>
+<h2 id="5">5. 近似计算与反常积分（延伸与拓展）<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>定积分的第 5 部分把视野从“有界闭区间上的精确可积”向外推开：<strong>当原函数难求或只能拿到离散数据时，如何做数值近似；当区间无限或被积函数无界时，如何定义与判别反常积分（广义积分）</strong>。</p>
+<h3 id="51">5.1 定积分的近似计算（数值逼近）<a class="headerlink" href="#51" title="Permanent link">&para;</a></h3>
+<p>很多实际函数（如 <span class="arithmatex">\(\int_0^x e^{-t^2}\,dt\)</span>、<span class="arithmatex">\(\int_0^x \frac{\sin t}{t}\,dt\)</span>）找不到初等原函数，或者只有实验/统计得到的离散数据点。此时可以把 <span class="arithmatex">\([a, b]\)</span> 等分成 <span class="arithmatex">\(n\)</span> 份，步长为 <span class="arithmatex">\(h = \frac{b - a}{n}\)</span>，分点为 <span class="arithmatex">\(x_k = a + kh\)</span>（<span class="arithmatex">\(k = 0, 1, \dots, n\)</span>），用简单多项式在每个小区间上替代 <span class="arithmatex">\(f(x)\)</span>：</p>
+<ul>
+<li>
+<p><strong>矩形法（常数近似）</strong>：</p>
+<ul>
+<li>
+<p>左矩形公式：<span class="arithmatex">\(\int_a^b f(x)\,dx \approx h \sum_{k=0}^{n-1} f(x_k)\)</span></p>
+</li>
+<li>
+<p>右矩形公式：<span class="arithmatex">\(\int_a^b f(x)\,dx \approx h \sum_{k=1}^{n} f(x_k)\)</span></p>
+</li>
+<li>
+<p>精度较低，误差量级通常为 <span class="arithmatex">\(O(h)\)</span>（即 <span class="arithmatex">\(O(1/n)\)</span>）。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>梯形法（一次线性插值近似）</strong>：在 <span class="arithmatex">\([x_{k-1}, x_k]\)</span> 上用连接 <span class="arithmatex">\((x_{k-1}, f(x_{k-1}))\)</span> 与 <span class="arithmatex">\((x_k, f(x_k))\)</span> 的线段替代曲线，小梯形面积为 <span class="arithmatex">\(\frac{h}{2}[f(x_{k-1}) + f(x_k)]\)</span>。累加得：</p>
+<div class="arithmatex">\[
+T_n = \frac{h}{2}\left[f(a) + 2\sum_{k=1}^{n-1} f(x_k) + f(b)\right]
+\]</div>
+<p>当 <span class="arithmatex">\(f \in C^2([a, b])\)</span> 时，截断误差满足 <span class="arithmatex">\(\vert{}R_T\vert{} = \frac{(b - a)h^2}{12}\vert{}f''(\xi)\vert{}\)</span>，精度提升到 <span class="arithmatex">\(O(h^2)\)</span>（即 <span class="arithmatex">\(O(1/n^2)\)</span>），且<strong>凹凸性直接决定误差方向</strong>：<span class="arithmatex">\(f'' &gt; 0\)</span>（下凹）时梯形法偏大，<span class="arithmatex">\(f'' &lt; 0\)</span>（上凹）时梯形法偏小。</p>
+</li>
+<li>
+<p><strong>辛普森法（Simpson 法则，二次抛物线近似）</strong>：取偶数 <span class="arithmatex">\(n = 2m\)</span>，每两个相邻子区间 <span class="arithmatex">\([x_{2j-2}, x_{2j}]\)</span> 上用过三点的抛物线拟合，累加得：</p>
+<div class="arithmatex">\[
+S_{2m} = \frac{h}{3}\left[f(a) + 4\sum_{j=1}^{m} f(x_{2j-1}) + 2\sum_{j=1}^{m-1} f(x_{2j}) + f(b)\right]
+\]</div>
+<p>当 <span class="arithmatex">\(f \in C^4([a, b])\)</span> 时，截断误差量级为 <span class="arithmatex">\(O(h^4)\)</span>（即 <span class="arithmatex">\(O(1/n^4)\)</span>），对次数不超过 <span class="arithmatex">\(3\)</span> 的多项式甚至可以做到<strong>精确无误差</strong>（代数精度为 <span class="arithmatex">\(3\)</span>）。</p>
+</li>
+</ul>
+<h3 id="52-pminfty">5.2 无穷限反常积分（区间延伸到 <span class="arithmatex">\(\pm\infty\)</span>）<a class="headerlink" href="#52-pminfty" title="Permanent link">&para;</a></h3>
+<p>普通定积分要求积分区间是有限闭区间，区间无限时需用<strong>极限</strong>定义：</p>
+<ul>
+<li>
+<p><strong>右无穷限</strong>：若对任意 <span class="arithmatex">\(A &gt; a\)</span>，<span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, A]\)</span> 上可积，且极限 <span class="arithmatex">\(\lim_{A \to +\infty} \int_a^A f(x)\,dx\)</span> 存在（为有限常数），则称其<strong>收敛</strong>，记作 <span class="arithmatex">\(\int_a^{+\infty} f(x)\,dx\)</span>；否则称<strong>发散</strong>。</p>
+</li>
+<li>
+<p><strong>左无穷限</strong>：类似地，<span class="arithmatex">\(\int_{-\infty}^b f(x)\,dx = \lim_{B \to -\infty} \int_B^b f(x)\,dx\)</span>。</p>
+</li>
+<li>
+<p><strong>双侧无穷限</strong>：</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{+\infty} f(x)\,dx = \int_{-\infty}^c f(x)\,dx + \int_c^{+\infty} f(x)\,dx
+\]</div>
+<p><strong>关键细节</strong>：两侧必须<strong>各自收敛</strong>，整个积分才算收敛；不能用对称极限 <span class="arithmatex">\(\lim_{R \to +\infty} \int_{-R}^R f(x)\,dx\)</span>（柯西主值，Cauchy Principal Value）替代双侧收敛性。例如 <span class="arithmatex">\(\int_{-\infty}^{+\infty} x\,dx\)</span> 柯西主值为 <span class="arithmatex">\(0\)</span>，但它是<strong>发散</strong>的。</p>
+</li>
+</ul>
+<h4 id="p-">常见基准模型（无穷限 <span class="arithmatex">\(p\)</span>-积分）<a class="headerlink" href="#p-" title="Permanent link">&para;</a></h4>
+<p>对 <span class="arithmatex">\(a &gt; 0\)</span>：</p>
+<div class="arithmatex">\[
+\int_a^{+\infty} \frac{1}{x^p}\,dx = \begin{cases} \text{收敛（值为 } \dfrac{a^{1-p}}{p - 1}\text{）}, &amp; p &gt; 1 \\ \text{发散}, &amp; p \le 1 \end{cases}
+\]</div>
+<h3 id="53">5.3 瑕积分（被积函数存在无界点）<a class="headerlink" href="#53" title="Permanent link">&para;</a></h3>
+<p>当被积函数在区间端点或内部某点趋于无穷大时，该点称为<strong>瑕点</strong>（无界间断点）：</p>
+<ul>
+<li>
+<p><strong>右端点为瑕点</strong>：设 <span class="arithmatex">\(f\)</span> 在 <span class="arithmatex">\([a, b)\)</span> 上可积，在 <span class="arithmatex">\(x = b^-\)</span> 处无界，定义</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx = \lim_{\varepsilon \to 0^+} \int_a^{b-\varepsilon} f(x)\,dx
+\]</div>
+<p>极限存在则收敛，否则发散。</p>
+</li>
+<li>
+<p><strong>左端点为瑕点</strong>：类似地，<span class="arithmatex">\(\int_a^b f(x)\,dx = \lim_{\varepsilon \to 0^+} \int_{a+\varepsilon}^b f(x)\,dx\)</span>。</p>
+</li>
+<li>
+<p><strong>内部瑕点</strong>：若瑕点 <span class="arithmatex">\(c \in (a, b)\)</span>，必须拆成 <span class="arithmatex">\(\int_a^c f(x)\,dx + \int_c^b f(x)\,dx\)</span>，<strong>两段都收敛</strong>才算收敛。做题时最容易漏掉“区间内部暗藏瑕点”（比如 <span class="arithmatex">\(\int_{-1}^{1} \frac{1}{x^2}\,dx\)</span> 在 <span class="arithmatex">\(x = 0\)</span> 处无界，绝不能直接套牛-莱公式算成 <span class="arithmatex">\(-2\)</span>）。</p>
+</li>
+</ul>
+<h4 id="p-_1">常见基准模型（瑕 <span class="arithmatex">\(p\)</span>-积分）<a class="headerlink" href="#p-_1" title="Permanent link">&para;</a></h4>
+<p>对 <span class="arithmatex">\(a &lt; b\)</span>，在右端点 <span class="arithmatex">\(b\)</span> 处有瑕点：</p>
+<div class="arithmatex">\[
+\int_a^b \frac{1}{(b - x)^p}\,dx = \begin{cases} \text{收敛（值为 } \dfrac{(b - a)^{1-p}}{1 - p}\text{）}, &amp; p &lt; 1 \\ \text{发散}, &amp; p \ge 1 \end{cases}
+\]</div>
+<blockquote>
+<p><strong>对比记忆</strong>：无穷限与瑕积分的 <span class="arithmatex">\(p\)</span> 指数判别方向<strong>刚好相反</strong>——无穷远处要求<strong>衰减够快</strong>（<span class="arithmatex">\(p &gt; 1\)</span>），瑕点处要求<strong>发散得够慢</strong>（<span class="arithmatex">\(p &lt; 1\)</span>）。</p>
+</blockquote>
+<h3 id="54">5.4 反常积分的敛散性判别法<a class="headerlink" href="#54" title="Permanent link">&para;</a></h3>
+<p>当原函数不好求时，重点在于判别<strong>收敛还是发散</strong>：</p>
+<ol>
+<li>
+<p><strong>非负函数的比较判别法</strong>：设在 <span class="arithmatex">\([a, +\infty)\)</span> 上 <span class="arithmatex">\(0 \le f(x) \le g(x)\)</span>：</p>
+<ul>
+<li>
+<p>若 <span class="arithmatex">\(\int_a^{+\infty} g(x)\,dx\)</span> 收敛，则 <span class="arithmatex">\(\int_a^{+\infty} f(x)\,dx\)</span> 收敛（“大的收敛，小的必收敛”）。</p>
+</li>
+<li>
+<p>若 <span class="arithmatex">\(\int_a^{+\infty} f(x)\,dx\)</span> 发散，则 <span class="arithmatex">\(\int_a^{+\infty} g(x)\,dx\)</span> 发散（“小的发散，大的必发散”）。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>极限比较判别法（比阶法）</strong>：设 <span class="arithmatex">\(f(x) &gt; 0, g(x) &gt; 0\)</span>，且 <span class="arithmatex">\(\lim_{x \to +\infty} \frac{f(x)}{g(x)} = l\)</span>：</p>
+<ul>
+<li>
+<p>当 <span class="arithmatex">\(0 &lt; l &lt; +\infty\)</span> 时，<span class="arithmatex">\(\int_a^{+\infty} f(x)\,dx\)</span> 与 <span class="arithmatex">\(\int_a^{+\infty} g(x)\,dx\)</span> <strong>同敛散</strong>。</p>
+</li>
+<li>
+<p>当 <span class="arithmatex">\(l = 0\)</span> 且 <span class="arithmatex">\(\int_a^{+\infty} g(x)\,dx\)</span> 收敛时，<span class="arithmatex">\(\int_a^{+\infty} f(x)\,dx\)</span> 收敛；当 <span class="arithmatex">\(l = +\infty\)</span> 且 <span class="arithmatex">\(\int_a^{+\infty} g(x)\,dx\)</span> 发散时，<span class="arithmatex">\(\int_a^{+\infty} f(x)\,dx\)</span> 发散。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>绝对收敛与条件收敛</strong>：</p>
+<ul>
+<li>
+<p>若 <span class="arithmatex">\(\int_a^{+\infty} |f(x)|\,dx\)</span> 收敛，称 <span class="arithmatex">\(\int_a^{+\infty} f(x)\,dx\)</span> <strong>绝对收敛</strong>；绝对收敛必然收敛。</p>
+</li>
+<li>
+<p>若 <span class="arithmatex">\(\int_a^{+\infty} f(x)\,dx\)</span> 收敛但 <span class="arithmatex">\(\int_a^{+\infty} |f(x)|\,dx\)</span> 发散，称<strong>条件收敛</strong>（典型如 <span class="arithmatex">\(\int_1^{+\infty} \frac{\sin x}{x}\,dx\)</span>，靠正负震荡抵消收敛）。</p>
+</li>
+</ul>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
